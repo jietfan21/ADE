@@ -1,0 +1,45 @@
+What Your SaaS Does (Web Version)
+* A user goes to your website.
+* They see a simple page with:
+   1. Upload box (for PDF or image)
+   2. Text box (to describe the output format: e.g., “2 columns: Invoice Number + Amount”)
+   3. Submit button
+* When they click submit:
+   * The file + instructions go to your backend server.
+   * The server sends both to ChatGPT API (vision model).
+   * ChatGPT reads the file, follows the instructions, and outputs structured data (JSON).
+* The server converts that JSON into a table and sends it back.
+* The user sees the table in their browser (and can download as CSV/XLSX).
+This flow = simple SaaS website.
+🛠️ Microsteps to Build the Web SaaS
+1. Prepare your tools
+1. Get a domain (optional at first, later you can use something like receipt-extractor.com).
+2. Set up hosting: free tiers like Vercel (for frontend) + Render/Railway (for backend).
+3. Install Node.js on your computer to build/test locally.
+2. Create the Frontend (Website)
+* Make a simple HTML/JavaScript page:
+   * Upload field
+   * Textarea for description
+   * Button to submit
+   * Area to show table result
+👉 This is the “face” of your SaaS.
+3. Create the Backend (API Server)
+* Use Node.js + Express to:
+   1. Accept uploads (images/PDFs).
+   2. Accept the user’s description.
+   3. Send both to ChatGPT API (model: gpt-4o-mini or gpt-4o).
+   4. Force JSON structured output (so you always get a clean table format).
+   5. Send JSON/table back to frontend.
+4. Connect Frontend → Backend
+* In your webpage’s JavaScript, use fetch() to POST the file + description to the backend route (/process).
+* Backend replies with JSON → Frontend renders a table.
+5. Deploy to the Web
+1. Upload your backend to Render (or Railway).
+   * They give you a public URL like https://my-saas-backend.onrender.com.
+2. Upload your frontend (HTML/JS) to Vercel (or Netlify).
+   * Update the fetch() URL to point to your backend’s public URL.
+3. Now anyone can visit your frontend page → upload a file → get table results.
+🚀 Minimal Flow Summary
+1. Frontend (Vercel): Upload file + text box → Send request
+2. Backend (Render): Receive → Call ChatGPT API → Return JSON
+3. Frontend: Show JSON as table
